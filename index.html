@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Droll - Roleta de Dados RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Droll</h1>
+            <p class="subtitle">Sua roleta de dados RPG premium</p>
+        </div>
+
+        <div class="dice-selector" id="dice-selector" role="radiogroup" aria-label="Selecione o tipo de dado">
+            <div class="dice-option active" data-dice="d4" role="radio" aria-checked="true" tabindex="0">
+                <span>d4</span>
+                <small>4 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d6" role="radio" aria-checked="false" tabindex="0">
+                <span>d6</span>
+                <small>6 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d8" role="radio" aria-checked="false" tabindex="0">
+                <span>d8</span>
+                <small>8 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d10" role="radio" aria-checked="false" tabindex="0">
+                <span>d10</span>
+                <small>10 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d12" role="radio" aria-checked="false" tabindex="0">
+                <span>d12</span>
+                <small>12 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d20" role="radio" aria-checked="false" tabindex="0">
+                <span>d20</span>
+                <small>20 lados</small>
+            </div>
+            <div class="dice-option" data-dice="d100" role="radio" aria-checked="false" tabindex="0">
+                <span>d100</span>
+                <small>100 lados</small>
+            </div>
+        </div>
+
+        <div class="roll-config">
+            <div class="config-group">
+                <label for="num-dice">Quantidade de Dados:</label>
+                <input type="number" id="num-dice" value="1" min="1" max="10">
+            </div>
+            <div class="config-group">
+                <label for="modifier">Modificador:</label>
+                <input type="number" id="modifier" value="0">
+            </div>
+        </div>
+
+        <div class="result" role="status" aria-live="polite">
+            <div class="result-label">Resultado:</div>
+            <div class="result-number" id="result">-</div>
+            <div class="result-details" id="result-details"></div>
+        </div>
+
+        <div class="controls">
+            <button class="roll-button" id="roll-button">
+                <span class="button-text">Girar Roleta</span>
+                <span class="button-loader">⚡</span>
+            </button>
+        </div>
+
+  
+        <div class="dice-history">
+            <h3>Histórico de Rolagens</h3>
+            <div class="history-list" id="history" role="log" aria-atomic="false"></div>
+        </div>
+
+        <div class="instructions">
+            <p>Selecione o dado, ajuste a quantidade e o modificador, e clique para girar a roleta!</p>
+            <p>Pressione ESPAÇO para uma rolagem rápida</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
